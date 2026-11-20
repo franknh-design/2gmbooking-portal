@@ -162,14 +162,19 @@ export async function onRequestPost(context) {
     } catch (e) {
       console.warn("[reset-pin/verify] updateRoomFields failed:", e?.message || e);
     }
+    // 20.11.2026: Door_Code_Generated_At finnes bare på Rooms, ikke på
+    // Bookings. Graph avviste derfor HELE booking-PATCH-en (400 «field not
+    // recognized»), og bookingen ble stående med gammel kode og gammel
+    // Tuya_Password_ID etter hver eneste vellykkede reset siden mai — rom
+    // 101, 109, 113, 201 og 504 sto med feil kode i Booking Admin, og den
+    // daglige dørkode-sjekken meldte «koden finnes ikke på låsen».
     try {
       await updateBookingFields(env, session.bookingId, {
         Tuya_Password_ID: newPasswordId,
         Door_Code: newPin,
-        Door_Code_Generated_At: generatedAt,
       });
     } catch (e) {
-      console.warn("[reset-pin/verify] updateBookingFields failed:", e?.message || e);
+      console.error("[reset-pin/verify] updateBookingFields FEILET — bookingen har nå feil dørkode:", e?.message || e);
     }
 
     // Send ny PIN på SMS
