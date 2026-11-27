@@ -8,7 +8,7 @@
   var COMMON = {
     'nav.login': 'Customer login',
     'nav.call': '📞 +47 99 10 10 41',
-    'foot.hours': 'Usually available weekdays 07:00–15:00',
+    'foot.hours': 'Available weekdays 07:00–15:00',
     'foot.rigs': 'Our rigs',
     'cta.title': 'Need rooms for your crew?',
     'cta.text': 'Register your company and book in your own portal — or call us and we will sort it out.',
