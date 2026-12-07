@@ -34,7 +34,7 @@ RIGS = {
                   img=f"{IMG}/andslimoen/utvendig.jpg", w=1600, h=1066, pos=None,
                   facts=[("52 enkeltrom med eget bad", "52 single rooms with private bathroom"),
                          ("MagSafe- og USB-lading på alle rom", "MagSafe and USB charging in every room"),
-                         ("Felleskjøkken i hver etasje, med egen kode", "A shared kitchen on each floor, with its own code"),
+                         ("Felleskjøkken til hver etasje, med egen kode", "A shared kitchen for each floor, with its own code"),
                          ("Låst hovedinngang med egen kode", "Locked main entrance with its own code"),
                          ("Wi-Fi i hele riggen", "Wi-Fi throughout the rig")]),
 }
