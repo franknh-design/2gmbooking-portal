@@ -30,7 +30,7 @@ RIGS = {
                        ("Felleskjøkken for hele riggen", "Shared kitchen for the whole rig"),
                        ("Låst hovedinngang med egen kode", "Locked main entrance with its own code"),
                        ("Wi-Fi i hele riggen", "Wi-Fi throughout the rig")]),
-    "andsl": dict(name="Rigg Andslimoen", url="/rigg-andslimoen", addr="Industriveien 22, 9325 Bardufoss", price=550,
+    "andsl": dict(name="Rigg Andslimoen", url="/rigg-andslimoen", addr="Industriveien 24, 9325 Bardufoss", price=550,
                   img=f"{IMG}/andslimoen/utvendig.jpg", w=1600, h=1066, pos=None,
                   facts=[("52 enkeltrom med eget bad", "52 single rooms with private bathroom"),
                          ("MagSafe- og USB-lading på alle rom", "MagSafe and USB charging in every room"),
@@ -50,8 +50,8 @@ STEDER = [
         desc="Overnatting og boplass på Bardufoss: 52 enkeltrom med eget bad, felleskjøkken og Wi-Fi på Rigg Andslimoen. Losji for arbeidslag og innleide, korte og lange opphold. 550 kr per natt.",
         eyebrow=("Overnatting · boplass · losji · Bardufoss, Målselv", "Accommodation · crew housing · Bardufoss, Målselv"),
         h1=("Overnatting og boplass på Bardufoss", "Accommodation and crew housing in Bardufoss"),
-        lead=("Trenger du et sted å bo på Bardufoss i forbindelse med jobb? Rigg Andslimoen i Industriveien 22 har 52 enkeltrom med eget bad, felleskjøkken og Wi-Fi – for én person eller hele arbeidslaget.",
-              "Need a place to stay in Bardufoss for work? Rigg Andslimoen at Industriveien 22 has 52 single rooms with private bathrooms, shared kitchens and Wi-Fi – for one person or the whole crew."),
+        lead=("Trenger du et sted å bo på Bardufoss i forbindelse med jobb? Rigg Andslimoen i Industriveien 24 har 52 enkeltrom med eget bad, felleskjøkken og Wi-Fi – for én person eller hele arbeidslaget.",
+              "Need a place to stay in Bardufoss for work? Rigg Andslimoen at Industriveien 24 has 52 single rooms with private bathrooms, shared kitchens and Wi-Fi – for one person or the whole crew."),
         body=[
             (("Rom til leie for arbeidere på Bardufoss", "Rooms for workers in Bardufoss"),
              ("<p>Rigg Andslimoen er bygget for folk som jobber i Målselv og trenger et praktisk sted å bo. Alle rommene er enkeltrom med eget bad, seng med sengetøy, MagSafe- og USB-lading og digital dørlås. Hver etasje har sitt eget felleskjøkken med egen kode, så etasjene holdes adskilt.</p>"
@@ -82,8 +82,8 @@ STEDER = [
              ("How do we get into the room?", "Each guest gets their own door code by SMS before arrival. There are no keys to collect.")),
             (("Hvordan bestiller vi rom?", "Registrer firmaet på www.2gm.no/company, så får dere egen bestillingsportal. Dere kan også ringe Frank Haugan på +47 99 10 10 41."),
              ("How do we book rooms?", "Register your company at www.2gm.no/company and you will get your own booking portal. You can also call Frank Haugan on +47 99 10 10 41.")),
-            (("Hvor ligger riggen?", "Rigg Andslimoen ligger i Industriveien 22, 9325 Bardufoss, i Målselv kommune."),
-             ("Where is the rig?", "Rigg Andslimoen is at Industriveien 22, 9325 Bardufoss, in Målselv municipality.")),
+            (("Hvor ligger riggen?", "Rigg Andslimoen ligger i Industriveien 24, 9325 Bardufoss, i Målselv kommune."),
+             ("Where is the rig?", "Rigg Andslimoen is at Industriveien 24, 9325 Bardufoss, in Målselv municipality.")),
         ],
     ),
     dict(
