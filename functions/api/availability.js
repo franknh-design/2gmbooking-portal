@@ -26,7 +26,7 @@ import {
   getRoomsByIdMap,
   getPropertiesByIdMap,
 } from "../_utils/sharepoint.js";
-import { getDailyRate, getCheckoutFee } from "../_utils/rates.js";
+import { getDailyRate, getCheckoutFee, discountNightsConfigured } from "../_utils/rates.js";
 
 // Maksimalt antall dager per spørring. Klienten bør be om én måned om gangen.
 // Forhindrer DoS-aktige spørringer ("gi meg 10 år") som ville hentet og
@@ -103,11 +103,12 @@ export async function onRequestPost(context) {
       });
       // To gebyr-oppslag: normalt (≥2 netter) og 1-natt-rabattert.
       // Kalkulatoren i frontend velger riktig sats ut fra valgt periode.
+      // Normalt gebyr = uten netter (ingen rabatt). Før: nights: 2 — ville
+      // nå truffet en evt. 2-netters rabatt.
       const feeInfo = getCheckoutFee({
         company: customerCompany,
         propertyTitle: propertyName,
         allRates,
-        nights: 2,
       });
       const feeInfo1 = getCheckoutFee({
         company: customerCompany,
@@ -120,6 +121,10 @@ export async function onRequestPost(context) {
         rateSource: rateInfo.source,
         checkoutFee: feeInfo.fee,
         checkoutFee1: feeInfo1.fee,
+        // { netter: gebyr } for hver oppholdslengde med kort-opphold-rabatt.
+        checkoutFeeByNights: Object.fromEntries(
+          discountNightsConfigured(allRates).map(n => [n,
+            getCheckoutFee({ company: customerCompany, propertyTitle: propertyName, allRates, nights: n }).fee])),
         vatPercent: 25,
       };
     } catch (e) {

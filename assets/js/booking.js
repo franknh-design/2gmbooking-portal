@@ -696,8 +696,10 @@
       const rate        = Math.round(pricing.rate);
       // 1-natt-opphold bruker rabattert utvask-sats; ellers normal sats.
       const normalFee   = Math.round(pricing.checkoutFee || 0);
+      const byN = pricing.checkoutFeeByNights || {};
       const checkoutFee = Math.round(
-        (nights === 1 ? pricing.checkoutFee1 : pricing.checkoutFee) || 0
+        (byN[nights] != null ? byN[nights]
+          : (nights === 1 ? pricing.checkoutFee1 : pricing.checkoutFee)) || 0
       );
       const subtotal    = rooms * nights * rate;
       const utvaskSum   = checkoutFee * guests;
@@ -707,10 +709,10 @@
       // v3.14.14: vis rabatt-prosent inline når 1-natts-rabatten faktisk slår
       // inn (checkoutFee1 < normal). Beregner mot normalFee — så kunden ser
       // hvor mye rabatten er verdt uten å gjette.
-      const isDiscounted = nights === 1 && normalFee > 0 && checkoutFee < normalFee;
+      const isDiscounted = nights >= 1 && normalFee > 0 && checkoutFee < normalFee;
       const discountPct  = isDiscounted ? Math.round(100 * (normalFee - checkoutFee) / normalFee) : 0;
       const discountSuffix = isDiscounted
-        ? ` <span class="ps-discount">(${discountPct}% rabatt, 1-natts opphold)</span>`
+        ? ` <span class="ps-discount">(${discountPct}% rabatt, ${nights === 1 ? "1-natts" : nights + "-netters"} opphold)</span>`
         : "";
 
       const html =

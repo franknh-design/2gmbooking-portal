@@ -25,9 +25,11 @@ function nameMatch(a, b) {
   return wa.every(w => lb.indexOf(w) >= 0) || wb.every(w => la.indexOf(w) >= 0);
 }
 
+// Kun tom/«Nightly» er nattpris — utvask-, rabatt- (checkout<N>rabatt) og
+// prosent-rader skal aldri kunne bli tolket som nattpris.
 function isNightlyRate(r) {
-  return String(r.FeeType || "").toLowerCase() !== "checkout"
-      && String(r.FeeType || "").toLowerCase() !== "percent";
+  const t = String(r.FeeType || "").toLowerCase().trim();
+  return !t || t === "nightly";
 }
 
 export function getDailyRate({ personName, company, propertyTitle, roomId, allRates, roomsById, propertiesById }) {
@@ -118,11 +120,25 @@ function lookupFeeByType(feeType, company, propertyTitle, allRates) {
 // ikke pr. firma. Returnerer { fee: 0 } hvis ingen rad finnes.
 // nights: ved nøyaktig 1 natt trekkes en fast rabatt (FeeType='checkout1rabatt',
 // samme 3-tier-oppslag), gulvet på 0. nights undefined/≥2/0 ⇒ normalt gebyr.
+// Generalisert (admin v22.52.11): rabatt pr. nøyaktig oppholdslengde,
+// FeeType 'checkout<N>rabatt'. 'checkout1rabatt' = gamle 1-natts-rabatten.
 export function getCheckoutFee({ company, propertyTitle, allRates, nights }) {
   const normal = lookupFeeByType("checkout", company, propertyTitle, allRates);
-  if (nights === 1) {
-    const discount = lookupFeeByType("checkout1rabatt", company, propertyTitle, allRates);
+  const n = Number(nights);
+  if (Number.isInteger(n) && n >= 1) {
+    const discount = lookupFeeByType(`checkout${n}rabatt`, company, propertyTitle, allRates);
     return { fee: Math.max(0, normal.fee - discount.fee), source: normal.source };
   }
   return { fee: normal.fee, source: normal.source };
+}
+
+// Netter som har en konfigurert kort-opphold-rabatt (alle firma/lokasjoner) —
+// brukes for å bygge { netter: gebyr } til kalkulatoren i portalen.
+export function discountNightsConfigured(allRates) {
+  const out = new Set();
+  for (const r of allRates || []) {
+    const m = /^checkout(\d+)rabatt$/i.exec(String(r.FeeType || "").trim());
+    if (m && Number(r.DailyRate)) out.add(Number(m[1]));
+  }
+  return [...out].sort((a, b) => a - b);
 }
