@@ -1167,7 +1167,7 @@
     }
     // v3.19.41: forkorting lagres direkte (ingen godkjenning) — vis ny dato og oppdater lista.
     if (res.applied) {
-      window.alert(tx("end.applied", { date: formatIso(res.newCheckOut) || res.newCheckOut }));
+      window.alert(tx("end.applied", { date: formatIso(res.newCheckOut) || res.newCheckOut, time: res.checkOutTime || "11:00" }));
       if (typeof mybookingsRef.refresh === "function") mybookingsRef.refresh(false);
       return;
     }

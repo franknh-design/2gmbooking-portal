@@ -24,6 +24,7 @@ import {
   getPropertiesFullByIdMap,
   updateBookingFields,
 } from "../_utils/sharepoint.js";
+import { checkOutTimeFor } from "../_utils/checkout.js";
 
 const DEFAULT_NOTIFY_BASE = "https://locks.haugan.online";
 const DOORCODE_SMS_PRICE_KR = 5;
@@ -125,6 +126,7 @@ export async function onRequestPost(context) {
       wifi_password:   property ? property.wifiPassword : "",
       welcome_message: property ? property.welcomeMessage : "",
       floor_info:      floorInfo,
+      check_out_time:  checkOutTimeFor(booking),
     };
     const template = (property && property.smsTemplate) || DEFAULT_SMS_TEMPLATE;
     const message = renderTemplate(template, vars);

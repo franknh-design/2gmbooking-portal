@@ -17,6 +17,7 @@
 import { findToken, getBookingsForCompany, updateBookingFields } from "../_utils/sharepoint.js";
 import { sendEmail } from "../_utils/email.js";
 import { sendPush } from "../_utils/push.js";
+import { checkOutTimeFor } from "../_utils/checkout.js";
 
 const NOTIFY_EMAIL = "frank@2gm.no";
 
@@ -117,7 +118,7 @@ export async function onRequestPost(context) {
         previousCheckOut: curOutISO,
         newCheckOut: reqISO,
       });
-      return jsonResponse({ ok: true, applied: true, newCheckOut: reqISO });
+      return jsonResponse({ ok: true, applied: true, newCheckOut: reqISO, checkOutTime: checkOutTimeFor(match) });
     }
 
     // PATCH: marker som Pending_Confirmation, append notat med ønsket dato.

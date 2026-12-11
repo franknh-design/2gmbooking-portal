@@ -64,8 +64,8 @@ STEDER = [
               "<p>We rent to companies that need housing for their own staff, hired workers or subcontractors. Your company gets its own booking portal where you can see available rooms, book for the whole crew and add a project number for the invoice.</p>"
               "<p>Each guest gets their own door code by SMS before arrival, so there are no keys to collect or return. The confirmation comes by email, in English or Norwegian.</p>")),
             (("Korte og lange opphold", "Short and long stays"),
-             ("<p>Dere kan leie rom for noen netter eller for flere måneder. Prisen er 550 kr per rom per natt, pluss 750 kr i utvask ved utreise. Innsjekk er fra kl. 15:00 og utsjekk innen kl. 12:00.</p>",
-              "<p>You can rent rooms for a few nights or for several months. The price is NOK 550 per room per night, plus a NOK 750 cleaning fee at check-out. Check-in is from 15:00 and check-out before 12:00.</p>")),
+             ("<p>Dere kan leie rom for noen netter eller for flere måneder. Prisen er 550 kr per rom per natt, pluss 750 kr i utvask ved utreise. Innsjekk er fra kl. 15:00 og utsjekk innen kl. 11:00.</p>",
+              "<p>You can rent rooms for a few nights or for several months. The price is NOK 550 per room per night, plus a NOK 750 cleaning fee at check-out. Check-in is from 15:00 and check-out before 11:00.</p>")),
             (("Trygt å bo", "Safe to stay"),
              ("<p>Brannvarslingsanlegget er koblet direkte til brannvesenet, og alle fellesområder har kameraovervåking.</p>",
               "<p>The fire alarm system is connected directly to the fire service, and all shared areas have camera surveillance.</p>")),
@@ -119,8 +119,8 @@ STEDER = [
               "<p>We rent to companies that need housing on Senja for their own staff, hired workers or subcontractors. Your company gets its own booking portal where you can see available rooms, book for the whole crew and add a project number for the invoice.</p>"
               "<p>Each guest gets their own door code by SMS before arrival, so there are no keys to collect or return. The confirmation comes by email, in English or Norwegian.</p>")),
             (("Korte og lange opphold", "Short and long stays"),
-             ("<p>Dere kan leie rom for noen netter eller for flere måneder. Prisen er 450 kr per natt på Rigg Botnhågen og 350 kr per natt på Rigg 24, pluss 750 kr i utvask ved utreise. Innsjekk er fra kl. 15:00 og utsjekk innen kl. 12:00.</p>",
-              "<p>You can rent rooms for a few nights or for several months. The price is NOK 450 per night at Rigg Botnhågen and NOK 350 per night at Rigg 24, plus a NOK 750 cleaning fee at check-out. Check-in is from 15:00 and check-out before 12:00.</p>")),
+             ("<p>Dere kan leie rom for noen netter eller for flere måneder. Prisen er 450 kr per natt på Rigg Botnhågen og 350 kr per natt på Rigg 24, pluss 750 kr i utvask ved utreise. Innsjekk er fra kl. 15:00 og utsjekk innen kl. 11:00.</p>",
+              "<p>You can rent rooms for a few nights or for several months. The price is NOK 450 per night at Rigg Botnhågen and NOK 350 per night at Rigg 24, plus a NOK 750 cleaning fee at check-out. Check-in is from 15:00 and check-out before 11:00.</p>")),
             (("Trygt å bo", "Safe to stay"),
              ("<p>Brannvarslingsanleggene er koblet direkte til brannvesenet, og alle fellesområder har kameraovervåking.</p>",
               "<p>The fire alarm systems are connected directly to the fire service, and all shared areas have camera surveillance.</p>")),

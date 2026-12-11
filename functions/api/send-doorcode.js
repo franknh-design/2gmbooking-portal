@@ -35,6 +35,7 @@ import {
   getPropertiesFullByIdMap,
   updateBookingFields,
 } from "../_utils/sharepoint.js";
+import { checkOutTimeFor } from "../_utils/checkout.js";
 
 // Flask-proxyen som signerer KeySMS-kallet. Samme base som tuya.js bruker
 // (locks.haugan.online) — settes som env var for å kunne styre per-miljø.
@@ -180,6 +181,7 @@ export async function onRequestPost(context) {
       wifi_password:   property ? property.wifiPassword : "",
       welcome_message: property ? property.welcomeMessage : "",
       floor_info:      floorInfo,
+      check_out_time:  checkOutTimeFor(booking),
     };
     const template = (property && property.smsTemplate) || DEFAULT_SMS_TEMPLATE;
     const message = renderTemplate(template, vars);
