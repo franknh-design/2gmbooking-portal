@@ -46,7 +46,8 @@ export async function onRequestPost(context) {
     for (const it of items) {
       const f = it.fields || {};
       const name = String(f.Person_Name || "").replace(/\s+/g, " ").trim();
-      if (!name) continue;
+      // v3.19.54: plassholder («Name not given») er ikke en gjest — foreslås aldri.
+      if (!name || /^(name not given|navn ikke oppgitt|not given|no name|ukjent|unknown|nn|n\.n\.|tbd)$/i.test(name)) continue;
       const key = name.toLowerCase();
       let g = byName.get(key);
       if (!g) {
