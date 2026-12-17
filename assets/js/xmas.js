@@ -9,12 +9,20 @@
 (function () {
   'use strict';
   const L = '#5C3A1E';
+  // Beina løper: lår som svinger fra hofta og legg som bøyer i kneet (SMIL, så
+  // dreiepunktet er likt i alle nettlesere). Høyre vei = negativ rotasjon.
+  const STEP_S = 0.62;
+  function leg(x, phase) {
+    const rot = (values, times) => '<animateTransform attributeName="transform" type="rotate" values="' + values
+      + '" keyTimes="' + times + '" dur="' + STEP_S + 's" begin="-' + (phase * STEP_S).toFixed(3) + 's" repeatCount="indefinite"/>';
+    const bone = '<line x1="0" y1="0" x2="0" y2="8.5" stroke="' + L + '" stroke-width="3" stroke-linecap="round"/>';
+    return '<g transform="translate(' + x + ',33)"><g>' + rot('30;-30;30', '0;.5;1') + bone
+      + '<g transform="translate(0,8.5)"><g>' + rot('12;60;4;4;12', '0;.25;.5;.75;1') + bone + '</g></g></g></g>';
+  }
   function deer(x, rudolf) {
+    const p = (x / 68) * 0.37 % 1; // hver rein litt forskjøvet, så de ikke går i takt
     return '<g transform="translate(' + x + ',10)">'
-      + '<line x1="12" y1="33" x2="9" y2="50" stroke="' + L + '" stroke-width="3" stroke-linecap="round"/>'
-      + '<line x1="17" y1="33" x2="20" y2="50" stroke="' + L + '" stroke-width="3" stroke-linecap="round"/>'
-      + '<line x1="33" y1="33" x2="30" y2="50" stroke="' + L + '" stroke-width="3" stroke-linecap="round"/>'
-      + '<line x1="38" y1="33" x2="42" y2="50" stroke="' + L + '" stroke-width="3" stroke-linecap="round"/>'
+      + leg(12, p) + leg(17, (p + 0.5) % 1) + leg(33, (p + 0.35) % 1) + leg(38, (p + 0.85) % 1)
       + '<ellipse cx="8" cy="25" rx="3.5" ry="2.5" fill="#F3E9DC"/>'
       + '<ellipse cx="25" cy="28" rx="18" ry="8" fill="#A0682F"/>'
       + '<ellipse cx="25" cy="31" rx="12" ry="4" fill="#C08A55"/>'
