@@ -1,11 +1,12 @@
-/* xmas.js v1.0 — julestemning på de offentlige sidene (www.2gm.no).
+/* xmas.js v1.1 — julestemning på de offentlige sidene (www.2gm.no).
    Lastes av site.js bare i desember, så siden er uendret resten av året.
      · julelenke under kontaktlinja på alle sidene
      · lett snøfall over toppbildet, bak teksten
      · nissen med sleden én tur forbi per besøk
+     · rød «prisboble» med juletre og julehilsen på toppbildet (norsk/engelsk)
    Figurene er de samme som i Booking Admin (2gmbooking/js/xmas.js).
    Ingenting kan klikkes på eller flytter innholdet. Har besøkende bedt om
-   redusert bevegelse, vises bare lenken. */
+   redusert bevegelse, vises bare lenken og bobla. */
 (function () {
   'use strict';
   const L = '#5C3A1E';
@@ -149,9 +150,9 @@
     const vw = hero.clientWidth, scale = vw < 700 ? 0.5 : 0.85, s = svg(), w = s.w * scale;
     const box = document.createElement('div');
     box.setAttribute('aria-hidden', 'true');
-    box.style.cssText = 'position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:2';
+    box.style.cssText = 'position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:1';
     box.innerHTML = '<div style="position:absolute;left:0;top:0;line-height:0;will-change:transform"><div style="transform-origin:0 0;transform:scale(' + scale + ')">' + s.html + '</div></div>';
-    hero.appendChild(box);
+    hero.insertBefore(box, hero.querySelector('.hero-inner')); // bak teksten
     const frames = [];
     for (let i = 0; i <= 10; i++) {
       const t = i / 10;
@@ -161,8 +162,73 @@
     a.onfinish = a.oncancel = () => box.remove();
   }
 
+  // Julehilsen formet som en prisboble. Ligger på høyre side av toppbildet; på
+  // smale skjermer nederst til høyre, og bildet får litt ekstra høyde hvis bobla
+  // ellers ville dekket knapper eller tekst.
+  function greeting(hero) {
+    const TXT = {
+      nb: ['2GM ønsker alle', 'en riktig', 'God Jul', '2GM ønsker alle en riktig God Jul'],
+      en: ['2GM wishes', 'everyone a', 'Merry Christmas', '2GM wishes everyone a Merry Christmas'],
+    };
+    const burst = (n, r1, r2) => {
+      let d = '';
+      for (let i = 0; i < n * 2; i++) {
+        const r = i % 2 ? r2 : r1, v = Math.PI * i / n;
+        d += (i ? 'L' : 'M') + (120 + r * Math.sin(v)).toFixed(1) + ' ' + (120 - r * Math.cos(v)).toFixed(1);
+      }
+      return d + 'Z';
+    };
+    const dot = (x, y, c) => '<circle cx="' + x + '" cy="' + y + '" r="3.1" fill="' + c + '"/>';
+    const tree = '<rect x="115" y="103" width="10" height="11" fill="#6B4423"/>'
+      + '<path d="M120 36 L138 60 L130 60 L147 82 L137 82 L155 105 L85 105 L103 82 L93 82 L110 60 L102 60Z" fill="#1B6B35" stroke="#0F4A23" stroke-width="1.5" stroke-linejoin="round"/>'
+      + '<path d="M108 64 Q120 73 133 64 M99 87 Q120 98 141 87" stroke="#FFD966" stroke-width="2" fill="none"/>'
+      + dot(114, 57, '#FFD966') + dot(127, 78, '#FF6B5E') + dot(109, 80, '#FFD966') + dot(101, 99, '#FF6B5E') + dot(120, 100, '#FFD966') + dot(139, 99, '#FF6B5E')
+      + '<path d="M120 22 L123.6 31 L133 31.6 L125.7 37.6 L128.2 47 L120 41.7 L111.8 47 L114.3 37.6 L107 31.6 L116.4 31Z" fill="#FFD966"/>';
+    const el = document.createElement('div');
+    el.setAttribute('role', 'img');
+    const inner = hero.querySelector('.hero-inner');
+    function draw() {
+      const en = document.documentElement.lang === 'en', t = TXT[en ? 'en' : 'nb'];
+      el.setAttribute('aria-label', t[3]);
+      const line = (y, size, txt, extra) => '<text x="120" y="' + y + '" font-size="' + size + '" ' + (extra || '') + '>' + txt + '</text>';
+      el.innerHTML = '<svg viewBox="0 0 240 240" width="100%" height="100%" style="display:block;filter:drop-shadow(0 6px 14px rgba(0,0,0,.45))">'
+        + '<path d="' + burst(22, 119, 104) + '" fill="#FFD966"/><path d="' + burst(22, 113, 99) + '" fill="#C8102E"/>'
+        + tree
+        + '<g fill="#fff" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Arial,sans-serif" font-weight="700">'
+        + line(134, 17, t[0]) + line(153, 17, t[1])
+        + (en ? line(176, 25, 'Merry', SCRIPT) + line(200, 25, 'Christmas', SCRIPT) : line(190, 41, t[2], SCRIPT))
+        + '</g></svg>';
+    }
+    const SCRIPT = 'font-family="Georgia,Times New Roman,serif" font-style="italic" fill="#FFE9A8"';
+    function place() {
+      const vw = hero.clientWidth, wide = vw >= 1000, size = wide ? 250 : vw >= 600 ? 190 : 140;
+      inner.style.paddingBottom = '';
+      el.style.cssText = 'position:absolute;pointer-events:none;z-index:1;transform:rotate(-8deg);width:' + size + 'px;height:' + size + 'px;'
+        + (wide ? 'top:50%;margin-top:-' + (size / 2 - 22) + 'px;right:' + Math.max(24, (vw - 1080) / 2) + 'px' : 'bottom:14px;right:12px');
+      if (wide) return;
+      // Regnes ut fra bildet, ikke fra bobla selv — den er skalert mens den spretter inn.
+      const h = hero.getBoundingClientRect(), b = { left: h.right - 12 - size, top: h.bottom - 14 - size };
+      let need = 0;
+      inner.querySelectorAll('h1,p,a').forEach(x => {
+        const r = x.getBoundingClientRect();
+        if (r.width && r.right > b.left - 6 && r.bottom > b.top - 6) need = Math.max(need, r.bottom - b.top + 10);
+      });
+      if (need) inner.style.paddingBottom = (parseFloat(getComputedStyle(inner).paddingBottom) + need) + 'px';
+    }
+    draw();
+    hero.appendChild(el);
+    place();
+    window.addEventListener('resize', place);
+    // Språkbryteren i site.js endrer <html lang>.
+    new MutationObserver(() => { draw(); place(); }).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
+    if (typeof el.animate !== 'function' || (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)) return;
+    el.animate([{ transform: 'scale(.5) rotate(-30deg)' }, { transform: 'scale(1.12) rotate(-4deg)', offset: 0.7 }, { transform: 'scale(1) rotate(-8deg)' }],
+      { duration: 700, easing: 'ease-out' });
+  }
+
   garland();
   const hero = document.querySelector('.hero');
+  if (hero) greeting(hero);
   if (!hero || (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)) return;
   snow(hero);
   setTimeout(() => sleigh(hero), 3000);
