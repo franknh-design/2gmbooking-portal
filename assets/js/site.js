@@ -48,9 +48,11 @@
   });
   apply(pickLang());
 
-  // Julestemning: lastes bare i desember (norsk tid), hvert år.
+  // Julestemning: lastes i desember og til og med 6. januar (norsk tid), hvert år.
+  // Samme datosjekk står i xmas.js — endre begge.
   try {
-    if (new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Oslo', month: 'numeric' }).format(new Date()) === '12') {
+    var oslo = function (k) { var o = { timeZone: 'Europe/Oslo' }; o[k] = 'numeric'; return Number(new Intl.DateTimeFormat('en-GB', o).format(new Date())); };
+    if (oslo('month') === 12 || (oslo('month') === 1 && oslo('day') <= 6)) {
       var x = document.createElement('script');
       x.src = '/assets/js/xmas.js';
       x.async = true;

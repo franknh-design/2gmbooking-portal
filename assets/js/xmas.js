@@ -1,15 +1,19 @@
-/* xmas.js v1.2 — julestemning på www.2gm.no, 1.–31. desember hvert år (norsk tid).
+/* xmas.js v1.3 — julestemning på www.2gm.no, 1.–31. desember hvert år (norsk tid).
+     Hjertet står til og med 6. januar, da med bare nyttårshilsen og uten resten.
      · julelenke under toppen: offentlige sider, «Registrer firma» og portalen
      · bare på sidene med toppbilde (ikke «Registrer firma»):
        lett snøfall bak teksten, nissen med sleden én tur per besøk,
        og et rødt hjerte med juletre og julehilsen (norsk/engelsk)
-   De offentlige sidene laster fila via site.js (bare i desember); portalen og
+   De offentlige sidene laster fila via site.js (bare i denne perioden); portalen og
    /company har egen script-tagg. Figurene er de samme som i Booking Admin
    (2gmbooking/js/xmas.js). Ingenting kan klikkes på. Har besøkende bedt om
    redusert bevegelse, vises bare lenken og hjertet. */
 (function () {
   'use strict';
-  if (new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Oslo', month: 'numeric' }).format(new Date()) !== '12') return;
+  // Samme datosjekk står i site.js — endre begge.
+  const osloDate = k => Number(new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Oslo', [k]: 'numeric' }).format(new Date()));
+  const newYear = osloDate('month') === 1 && osloDate('day') <= 6;
+  if (osloDate('month') !== 12 && !newYear) return;
   const L = '#5C3A1E';
   // Beina løper: lår som svinger fra hofta og legg som bøyer i kneet (SMIL, så
   // dreiepunktet er likt i alle nettlesere). Høyre vei = negativ rotasjon.
@@ -188,6 +192,10 @@
       nb: ['2GM Eiendom ønsker', 'alle en riktig', 'God Jul', '& Godt Nytt År!', '2GM Eiendom ønsker alle en riktig God Jul & Godt Nytt År!'],
       en: ['2GM Eiendom wishes', 'everyone a', 'Merry Christmas', '& Happy New Year!', '2GM Eiendom wishes everyone a Merry Christmas & a Happy New Year!'],
     };
+    const TXT_NY = { // 1.–6. januar
+      nb: ['2GM Eiendom', 'ønsker dere', 'Godt Nytt', 'År!', '2GM Eiendom ønsker dere Godt Nytt År!'],
+      en: ['2GM Eiendom', 'wishes you a', 'Happy New', 'Year!', '2GM Eiendom wishes you a Happy New Year!'],
+    };
     const dot = (x, y, c) => '<circle cx="' + x + '" cy="' + y + '" r="3.1" fill="' + c + '"/>';
     const tree = '<rect x="115" y="103" width="10" height="11" fill="#6B4423"/>'
       + '<path d="M120 36 L138 60 L130 60 L147 82 L137 82 L155 105 L85 105 L103 82 L93 82 L110 60 L102 60Z" fill="#1B6B35" stroke="#0F4A23" stroke-width="1.5" stroke-linejoin="round"/>'
@@ -198,7 +206,7 @@
     el.setAttribute('role', 'img');
     const inner = hero.querySelector('.hero-inner');
     function draw() {
-      const en = document.documentElement.lang === 'en', t = TXT[en ? 'en' : 'nb'];
+      const en = document.documentElement.lang === 'en', t = (newYear ? TXT_NY : TXT)[en ? 'en' : 'nb'];
       el.setAttribute('aria-label', t[4]);
       const line = (y, size, txt, extra) => '<text x="120" y="' + y + '" font-size="' + size + '" ' + (extra || '') + '>' + txt.replace('&', '&amp;') + '</text>';
       el.innerHTML = '<svg viewBox="0 0 240 240" width="100%" height="100%" style="display:block;filter:drop-shadow(0 6px 14px rgba(0,0,0,.45))">'
@@ -207,7 +215,8 @@
         + '<g transform="translate(0,-22)">' + tree + '</g>'
         + '<g fill="#fff" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Arial,sans-serif" font-weight="700">'
         + line(106, 16, t[0]) + line(123, 16, t[1])
-        + (en ? line(148, 20, t[2], SCRIPT) + line(169, 15, t[3], SCRIPT) : line(155, 35, t[2], SCRIPT) + line(176, 16, t[3], SCRIPT))
+        + (newYear ? line(152, 29, t[2], SCRIPT) + line(181, 29, t[3], SCRIPT)
+          : en ? line(148, 20, t[2], SCRIPT) + line(169, 15, t[3], SCRIPT) : line(155, 35, t[2], SCRIPT) + line(176, 16, t[3], SCRIPT))
         + '</g></svg>';
     }
     const HEART = 'M120 236 C82 214 5 176 5 100 C5 66 31 44 62 44 C90 44 111 59 120 84 C129 59 150 44 178 44 C209 44 235 66 235 100 C235 176 158 214 120 236Z';
@@ -238,10 +247,10 @@
       { duration: 700, easing: 'ease-out' });
   }
 
-  garland();
+  if (!newYear) garland();
   const hero = document.querySelector('.hero:not(.reg-hero)');
   if (hero) greeting(hero);
-  if (!hero || (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)) return;
+  if (!hero || newYear || (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)) return;
   snow(hero);
   setTimeout(() => sleigh(hero), 3000);
 })();
