@@ -1,14 +1,15 @@
-/* xmas.js v1.1 — julestemning på de offentlige sidene (www.2gm.no).
-   Lastes av site.js bare i desember, så siden er uendret resten av året.
-     · julelenke under kontaktlinja på alle sidene
-     · lett snøfall over toppbildet, bak teksten
-     · nissen med sleden én tur forbi per besøk
-     · rød «prisboble» med juletre og julehilsen på toppbildet (norsk/engelsk)
-   Figurene er de samme som i Booking Admin (2gmbooking/js/xmas.js).
-   Ingenting kan klikkes på eller flytter innholdet. Har besøkende bedt om
-   redusert bevegelse, vises bare lenken og bobla. */
+/* xmas.js v1.2 — julestemning på www.2gm.no, 1.–31. desember hvert år (norsk tid).
+     · julelenke under toppen: offentlige sider, «Registrer firma» og portalen
+     · bare på sidene med toppbilde (ikke «Registrer firma»):
+       lett snøfall bak teksten, nissen med sleden én tur per besøk,
+       og et rødt hjerte med juletre og julehilsen (norsk/engelsk)
+   De offentlige sidene laster fila via site.js (bare i desember); portalen og
+   /company har egen script-tagg. Figurene er de samme som i Booking Admin
+   (2gmbooking/js/xmas.js). Ingenting kan klikkes på. Har besøkende bedt om
+   redusert bevegelse, vises bare lenken og hjertet. */
 (function () {
   'use strict';
+  if (new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Oslo', month: 'numeric' }).format(new Date()) !== '12') return;
   const L = '#5C3A1E';
   // Beina løper: lår som svinger fra hofta og legg som bøyer i kneet (SMIL, så
   // dreiepunktet er likt i alle nettlesere). Høyre vei = negativ rotasjon.
@@ -76,8 +77,6 @@
       + '</svg>' };
   }
   function garland() {
-    const bar = document.querySelector('.contact-bar') || document.querySelector('.site-header');
-    if (!bar) return;
     const G = '#1B6B35', R = '#C8102E', Y = '#D4A017';
     const hang = (x, art) => '<line x1="' + x + '" y1="3" x2="' + x + '" y2="9" stroke="' + Y + '" stroke-width="1"/>'
       + '<g transform="translate(' + x + ',9)">' + art + '</g>';
@@ -92,12 +91,31 @@
     const tile = '<svg xmlns="http://www.w3.org/2000/svg" width="' + W + '" height="32" viewBox="0 0 ' + W + ' 32">'
       + '<path d="M-30 3 Q0 11 30 3 Q60 11 90 3 Q120 11 150 3 Q180 11 210 3 Q240 11 270 3" stroke="' + Y + '" stroke-width="1.2" fill="none"/>'
       + hang(30, ball) + hang(90, heart) + hang(150, star) + hang(210, tree) + '</svg>';
-    const el = document.createElement('div');
-    el.setAttribute('aria-hidden', 'true');
-    el.style.cssText = 'position:absolute;left:0;right:0;top:100%;height:32px;pointer-events:none;z-index:3;'
-      + 'background:url("data:image/svg+xml,' + encodeURIComponent(tile) + '") repeat-x 0 0';
+    const strip = (css, cls) => {
+      const el = document.createElement('div');
+      el.setAttribute('aria-hidden', 'true');
+      if (cls) el.className = cls;
+      el.style.cssText = css + ';height:32px;pointer-events:none;background:url("data:image/svg+xml,' + encodeURIComponent(tile) + '") repeat-x 0 0';
+      return el;
+    };
+    const portal = document.getElementById('portal');
+    if (portal) {
+      // Menyen er sticky, så lenken ligger som egen stripe i siden og ruller bort
+      // — ellers ville den hengt over kalender og skjema. Egen stripe på mobil.
+      const top = portal.querySelector('.topbar'), mob = portal.querySelector('.m-header');
+      if (top) top.after(strip('', 'xmas-desktop'));
+      if (mob) mob.after(strip('', 'mobile-only'));
+      const css = document.createElement('style');
+      css.textContent = '@media (max-width:767px){.xmas-desktop{display:none}}';
+      document.head.appendChild(css);
+      const auth = document.getElementById('auth-screen');
+      if (auth) auth.appendChild(strip('position:absolute;left:0;right:0;top:0'));
+      return;
+    }
+    const bar = document.querySelector('.contact-bar') || document.querySelector('.site-header');
+    if (!bar) return;
     bar.style.position = 'relative';
-    bar.appendChild(el);
+    bar.appendChild(strip('position:absolute;left:0;right:0;top:100%;z-index:3'));
   }
 
   function snow(hero) {
@@ -162,21 +180,13 @@
     a.onfinish = a.oncancel = () => box.remove();
   }
 
-  // Julehilsen formet som en prisboble. Ligger på høyre side av toppbildet; på
-  // smale skjermer nederst til høyre, og bildet får litt ekstra høyde hvis bobla
+  // Julehilsen i et rødt hjerte. Ligger på høyre side av toppbildet; på
+  // smale skjermer nederst til høyre, og bildet får litt ekstra høyde hvis hjertet
   // ellers ville dekket knapper eller tekst.
   function greeting(hero) {
     const TXT = {
-      nb: ['2GM ønsker alle', 'en riktig', 'God Jul', '2GM ønsker alle en riktig God Jul'],
-      en: ['2GM wishes', 'everyone a', 'Merry Christmas', '2GM wishes everyone a Merry Christmas'],
-    };
-    const burst = (n, r1, r2) => {
-      let d = '';
-      for (let i = 0; i < n * 2; i++) {
-        const r = i % 2 ? r2 : r1, v = Math.PI * i / n;
-        d += (i ? 'L' : 'M') + (120 + r * Math.sin(v)).toFixed(1) + ' ' + (120 - r * Math.cos(v)).toFixed(1);
-      }
-      return d + 'Z';
+      nb: ['2GM Eiendom ønsker', 'alle en riktig', 'God Jul', '& Godt Nytt År!', '2GM Eiendom ønsker alle en riktig God Jul & Godt Nytt År!'],
+      en: ['2GM Eiendom wishes', 'everyone a', 'Merry Christmas', '& Happy New Year!', '2GM Eiendom wishes everyone a Merry Christmas & a Happy New Year!'],
     };
     const dot = (x, y, c) => '<circle cx="' + x + '" cy="' + y + '" r="3.1" fill="' + c + '"/>';
     const tree = '<rect x="115" y="103" width="10" height="11" fill="#6B4423"/>'
@@ -189,24 +199,26 @@
     const inner = hero.querySelector('.hero-inner');
     function draw() {
       const en = document.documentElement.lang === 'en', t = TXT[en ? 'en' : 'nb'];
-      el.setAttribute('aria-label', t[3]);
-      const line = (y, size, txt, extra) => '<text x="120" y="' + y + '" font-size="' + size + '" ' + (extra || '') + '>' + txt + '</text>';
+      el.setAttribute('aria-label', t[4]);
+      const line = (y, size, txt, extra) => '<text x="120" y="' + y + '" font-size="' + size + '" ' + (extra || '') + '>' + txt.replace('&', '&amp;') + '</text>';
       el.innerHTML = '<svg viewBox="0 0 240 240" width="100%" height="100%" style="display:block;filter:drop-shadow(0 6px 14px rgba(0,0,0,.45))">'
-        + '<path d="' + burst(22, 119, 104) + '" fill="#FFD966"/><path d="' + burst(22, 113, 99) + '" fill="#C8102E"/>'
-        + tree
+        + '<path d="' + HEART + '" fill="#C8102E" stroke="#FFD966" stroke-width="6" stroke-linejoin="round"/>'
+        + '<path d="' + HEART + '" transform="translate(120 138) scale(.92) translate(-120 -138)" fill="none" stroke="#fff" stroke-opacity=".75" stroke-width="2" stroke-dasharray="6 5"/>'
+        + '<g transform="translate(0,-22)">' + tree + '</g>'
         + '<g fill="#fff" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Arial,sans-serif" font-weight="700">'
-        + line(134, 17, t[0]) + line(153, 17, t[1])
-        + (en ? line(176, 25, 'Merry', SCRIPT) + line(200, 25, 'Christmas', SCRIPT) : line(190, 41, t[2], SCRIPT))
+        + line(106, 16, t[0]) + line(123, 16, t[1])
+        + (en ? line(148, 20, t[2], SCRIPT) + line(169, 15, t[3], SCRIPT) : line(155, 35, t[2], SCRIPT) + line(176, 16, t[3], SCRIPT))
         + '</g></svg>';
     }
+    const HEART = 'M120 236 C82 214 5 176 5 100 C5 66 31 44 62 44 C90 44 111 59 120 84 C129 59 150 44 178 44 C209 44 235 66 235 100 C235 176 158 214 120 236Z';
     const SCRIPT = 'font-family="Georgia,Times New Roman,serif" font-style="italic" fill="#FFE9A8"';
     function place() {
-      const vw = hero.clientWidth, wide = vw >= 1000, size = wide ? 250 : vw >= 600 ? 190 : 140;
+      const vw = hero.clientWidth, wide = vw >= 1000, size = wide ? 250 : vw >= 600 ? 200 : 170;
       inner.style.paddingBottom = '';
-      el.style.cssText = 'position:absolute;pointer-events:none;z-index:1;transform:rotate(-8deg);width:' + size + 'px;height:' + size + 'px;'
+      el.style.cssText = 'position:absolute;pointer-events:none;z-index:1;transform:rotate(8deg);width:' + size + 'px;height:' + size + 'px;'
         + (wide ? 'top:50%;margin-top:-' + (size / 2 - 22) + 'px;right:' + Math.max(24, (vw - 1080) / 2) + 'px' : 'bottom:14px;right:12px');
       if (wide) return;
-      // Regnes ut fra bildet, ikke fra bobla selv — den er skalert mens den spretter inn.
+      // Regnes ut fra bildet, ikke fra hjertet selv — det er skalert mens det spretter inn.
       const h = hero.getBoundingClientRect(), b = { left: h.right - 12 - size, top: h.bottom - 14 - size };
       let need = 0;
       inner.querySelectorAll('h1,p,a').forEach(x => {
@@ -222,12 +234,12 @@
     // Språkbryteren i site.js endrer <html lang>.
     new MutationObserver(() => { draw(); place(); }).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
     if (typeof el.animate !== 'function' || (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)) return;
-    el.animate([{ transform: 'scale(.5) rotate(-30deg)' }, { transform: 'scale(1.12) rotate(-4deg)', offset: 0.7 }, { transform: 'scale(1) rotate(-8deg)' }],
+    el.animate([{ transform: 'scale(.5) rotate(30deg)' }, { transform: 'scale(1.12) rotate(4deg)', offset: 0.7 }, { transform: 'scale(1) rotate(8deg)' }],
       { duration: 700, easing: 'ease-out' });
   }
 
   garland();
-  const hero = document.querySelector('.hero');
+  const hero = document.querySelector('.hero:not(.reg-hero)');
   if (hero) greeting(hero);
   if (!hero || (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)) return;
   snow(hero);
