@@ -112,7 +112,7 @@
       if (auth) auth.appendChild(strip('position:absolute;left:0;right:0;top:0'));
       return;
     }
-    const bar = document.querySelector('.contact-bar') || document.querySelector('.site-header');
+    const bar = document.querySelector('.site-header');
     if (!bar) return;
     bar.style.position = 'relative';
     bar.appendChild(strip('position:absolute;left:0;right:0;top:100%;z-index:3'));
@@ -216,10 +216,10 @@
       const vw = hero.clientWidth, wide = vw >= 1000, size = wide ? 250 : vw >= 600 ? 200 : 170;
       inner.style.paddingBottom = '';
       el.style.cssText = 'position:absolute;pointer-events:none;z-index:1;transform:rotate(8deg);width:' + size + 'px;height:' + size + 'px;'
-        + (wide ? 'top:50%;margin-top:-' + (size / 2 - 22) + 'px;right:' + Math.max(24, (vw - 1080) / 2) + 'px' : 'bottom:14px;right:12px');
+        + (wide ? 'top:50%;margin-top:-' + (size / 2 - 22) + 'px;right:' + Math.max(24, (vw - 1080) / 2) + 'px' : 'bottom:14px;right:20px');
       if (wide) return;
       // Regnes ut fra bildet, ikke fra hjertet selv — det er skalert mens det spretter inn.
-      const h = hero.getBoundingClientRect(), b = { left: h.right - 12 - size, top: h.bottom - 14 - size };
+      const h = hero.getBoundingClientRect(), b = { left: h.right - 20 - size, top: h.bottom - 14 - size };
       let need = 0;
       inner.querySelectorAll('h1,p,a').forEach(x => {
         const r = x.getBoundingClientRect();
