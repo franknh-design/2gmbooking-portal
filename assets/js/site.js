@@ -48,6 +48,16 @@
   });
   apply(pickLang());
 
+  // Julestemning: lastes bare i desember (norsk tid), hvert år.
+  try {
+    if (new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Oslo', month: 'numeric' }).format(new Date()) === '12') {
+      var x = document.createElement('script');
+      x.src = '/assets/js/xmas.js';
+      x.async = true;
+      document.body.appendChild(x);
+    }
+  } catch (e) {}
+
   // Privat booking-lenke vises bare når minst én rigg er åpen for privat booking.
   var pl = document.getElementById('private-link');
   if (pl) {
